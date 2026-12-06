@@ -10,9 +10,11 @@ interface Props {
   progress?: boolean;
   flip?: boolean;
   paper?: boolean;
+  /** Dark dashboard theme (home page). Header, mobile nav and focus rings switch with it. */
+  dark?: boolean;
 }
 
-const { title, description, ogType = 'website', jsonLd, progress = false, flip = false, paper = false } = Astro.props;
+const { title, description, ogType = 'website', jsonLd, progress = false, flip = false, paper = false, dark = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = `${title} | Al Imran`;
 const site = Astro.site!.href;
@@ -30,7 +32,7 @@ const ld = jsonLd ?? {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f3ede2">
+<meta name="theme-color" content={dark ? '#0b0b0c' : '#f3ede2'}>
 <meta name="description" content={description}>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content={ogType}>
@@ -55,7 +57,7 @@ const ld = jsonLd ?? {
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 <title>{fullTitle}</title>
 </head>
-<body>
+<body class={dark ? 'theme-dark' : undefined}>
 {progress && <div class="progress-track" aria-hidden="true"><div class="progress"></div></div>}
 <Header />
 <main id="main"><slot /></main>
