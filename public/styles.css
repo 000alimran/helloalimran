@@ -115,3 +115,13 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;op
 @media(min-width:761px){.ventures--three{grid-template-columns:repeat(3,minmax(0,1fr))}.ventures--three .venture{min-height:330px}.ventures--three .venture h3{font-size:clamp(24px,2.4vw,34px)}}
 .project-note+.ventures{margin-top:8px}
 .article-body blockquote p{font-size:inherit;line-height:inherit;color:inherit;margin:0}
+
+/* Dark dashboard theme: applied by <Base dark> (home page). */
+.theme-dark{--paper:#0b0b0c;--ink:#f4f4f5;--muted:#a1a1aa;--line:#27272a;background:#0b0b0c;color:#f4f4f5}
+.theme-dark .site-header{background:rgba(11,11,12,.92);border-bottom-color:#27272a}
+.theme-dark .nav-contact,.theme-dark .menu-toggle{border-color:#71717a}
+.theme-dark .nav-list a.nav-contact:hover{background:#c6f24e;border-color:#c6f24e;color:#0b0b0c}
+.theme-dark a:focus-visible,.theme-dark button:focus-visible{outline-color:#c6f24e}
+.theme-dark ::selection{background:#c6f24e;color:#0b0b0c}
+.theme-dark .footer{border-top-color:#27272a;background:#0b0b0c}
+@media(max-width:760px){.theme-dark .nav{border-bottom-color:#27272a}.theme-dark .nav-list li{border-top-color:#27272a}}
